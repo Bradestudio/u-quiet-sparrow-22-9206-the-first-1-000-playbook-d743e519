@@ -9,6 +9,8 @@ no reads outside this repository.
 
 import os
 
+MAX_PLAN_CHARS = 900
+
 PLAN = (
     "Day 1: pick one trade in your city \u2014 hair salons. Your agent lists "
     "60 salons with no online booking, then writes each owner a short email "
@@ -28,7 +30,7 @@ PLAN = (
 
 
 def main() -> None:
-    assert 1 <= len(PLAN) <= 900, f"plan is {len(PLAN)} chars"
+    assert 1 <= len(PLAN) <= MAX_PLAN_CHARS, f"plan is {len(PLAN)} chars"
     assert PLAN.strip() == PLAN
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
